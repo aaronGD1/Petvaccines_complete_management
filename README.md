@@ -1,8 +1,17 @@
-# PetVax – Pet Vaccination Management System
+# PetVax – Complete Pet Vaccination & Health Management System
 
-PetVax is a full-stack web application designed to help pet owners manage their pets and organize vaccination records and schedules.
+PetVax is a full-stack web application designed to help pet owners manage their pets, organize vaccination records and schedules, track vet appointments, and generate AI-powered care summaries.
 
-The goal is to make pet healthcare management easier by providing a centralized platform for pet information and vaccination tracking.
+## Features
+
+- **User Authentication:** Secure account registration and login so each owner's pets stay private.
+- **Pet Profiles & Dynamic Dashboard:** Add and manage pets with a live Health Snapshot calculated automatically from vaccination status.
+- **Vaccination Management:** Log completed, upcoming, and overdue vaccine records per pet.
+- **Appointments & Google Calendar Integration:** Schedule vet visits and add them to Google Calendar in one click with pre-filled details.
+- **Reminders:** Track upcoming doses and checkups so nothing is missed.
+- **Global Search:** Quickly filter and jump to pets directly from the dashboard.
+- **AI Care Summary:** Powered by Google Gemini to generate concise, pet-specific care and vaccination summaries.
+- **Database Migrations:** Versioned schema management using Alembic.
 
 ## Tech Stack
 
@@ -16,82 +25,53 @@ The goal is to make pet healthcare management easier by providing a centralized 
 - Python
 - FastAPI
 - Pydantic
-- SQLAlchemy
+- SQLAlchemy & Alembic
+- Google Gemini API
+- Pytest
 
 **Database**
 - SQLite
-
-## Current Features
-
-- Add and manage pet information.
-- REST API built using FastAPI.
-- Database integration using SQLAlchemy.
-- Pydantic-based request validation.
-- React frontend.
-- Frontend-to-backend API communication.
 
 ## Project Structure
 
 ```text
 petvacines/
 ├── petvax-backend/
-│   └── app/
-│       ├── main.py
-│       ├── database.py
-│       ├── models.py
-│       └── schemas.py
+│   ├── alembic/
+│   │   ├── versions/
+│   │   └── env.py
+│   ├── app/
+│   │   ├── routers/
+│   │   │   ├── ai.py
+│   │   │   ├── appointments.py
+│   │   │   ├── auth.py
+│   │   │   ├── pets.py
+│   │   │   ├── reminders.py
+│   │   │   └── vaccinations.py
+│   │   ├── auth.py
+│   │   ├── database.py
+│   │   ├── main.py
+│   │   ├── models.py
+│   │   └── schemas.py
+│   ├── tests/
+│   │   └── test_api.py
+│   ├── .env.example
+│   ├── .gitignore
+│   └── alembic.ini
 ├── petvax-frontend/
-│   └── src/
-│       ├── App.jsx
-│       ├── main.jsx
-│       ├── styles.css
-│       └── services/
-│           └── api.js
+│   ├── src/
+│   │   ├── pages/
+│   │   │   ├── appointments.jsx
+│   │   │   ├── reminders.jsx
+│   │   │   └── vaccinations.jsx
+│   │   ├── services/
+│   │   │   └── api.js
+│   │   ├── App.jsx
+│   │   ├── AuthPage.jsx
+│   │   ├── main.jsx
+│   │   └── styles.css
+│   └── auth.html
 ├── package.json
 ├── package-lock.json
 ├── requirements.txt
 └── README.md
-```
-
-## Running Locally
-
-### Backend
-
-```bash
-cd petvax-backend
-python -m venv venv
-venv\Scripts\activate
-pip install -r ../requirements.txt
-uvicorn app.main:app --reload
-```
-
-Backend API documentation:
-
-http://127.0.0.1:8000/docs
-
-### Frontend
-
-Open another terminal:
-
-```bash
-cd petvax-frontend
-npm install
-npm run dev
-```
-
-## Planned Improvements
-
-- JWT-based user authentication.
-- Async database operations.
-- PostgreSQL support.
-- Vaccine record management.
-- Vaccination due-date tracking.
-- Reminder notifications.
-- Google Calendar integration.
-- Docker containerization.
-
-## Project Status
-
-Under active development.
-
-This project is being developed as a practical full-stack application to explore API development, database management, and frontend-backend integration.
